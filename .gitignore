@@ -21,3 +21,6 @@ __pycache__/
 
 # Local scratch and test installs
 /tmp/
+/node/out/
+/node/data/
+/node/node_modules/

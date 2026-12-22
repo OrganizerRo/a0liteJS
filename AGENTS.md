@@ -128,6 +128,7 @@ Binding for every change. Update this list as the project learns; never weaken i
 | `a0lite/plugins/` | The plugin contract and the bundled plugins in `plugins/a0lite/`: `acp`, `pipe`, `anthropic`, `codex`, `gemini`, `goal`, `transcript`, `image`, `heal`, `update`, `tips` |
 | `a0lite/config.json` | Bundled provider presets at the furthest level of the hierarchy. OpenRouter uses Agent Zero's attribution headers to share its app listing. OpenCode Zen and Go send `$A0LITE_SESSION` as `x-opencode-session` for routing and prompt caching |
 | `tests/` | Standard library contract tests and the opt-in Docker benchmarks behind the README comparison |
+| `node/` | The isolated, native-Windows Node.js migration workspace. It uses ESM and Node built-ins, a Pelles-C-built x64 ConPTY host, global and folder-scoped SQLite settings, app-local ignored `data/`, a Windows launcher, and a portable x64 bundle in ignored `out/portable/`; Node.js and SQLite CLI remain external, and it is not yet a complete application |
 | `.github/assets/` | The README banner and “YT video” below “Zero telemetry” link to the same launch video. The centered play button in `banner.svg` overlaps the original lettering. The dashboard and desktop/iPhone sessions use standalone WebP images because GitHub blocks embedded images when opening a raw SVG directly. Older PyPI descriptions still use the small SVG previews |
 | `install.sh` | Installer, also what an update runs |
 | `release.json` | What a release tells installations that look for updates: `notice`, a text shown before updating to it. The release adds `version` and `published`, its date |
@@ -209,6 +210,7 @@ env -u A0LITE_SESSION A0LITE_HOME=$PWD/tmp/home uv run python -m a0lite [command
 ## Verification
 
 - `uv run python -m unittest discover -t . tests` must pass
+- `npm test` from `node/` must pass with Pelles C for x64 and SQLite CLI 3.0.8 or newer in `node/out/`; JSON1 is not required
 - After changing the input box, the header or a command, run the checkout in a terminal as said under Developing A0 Lite and exercise the change, including resizing the window; the tests cover the input logic but not the terminal
 
 ## Child DOX Index
@@ -219,5 +221,6 @@ env -u A0LITE_SESSION A0LITE_HOME=$PWD/tmp/home uv run python -m a0lite [command
 | [a0lite/extensions/AGENTS.md](a0lite/extensions/AGENTS.md) | Bundled extensions and the rules for writing any extension |
 | [a0lite/plugins/AGENTS.md](a0lite/plugins/AGENTS.md) | Plugin layout and rules, and the bundled plugins |
 | [tests/AGENTS.md](tests/AGENTS.md) | Contract tests and benchmarks |
+| [node/AGENTS.md](node/AGENTS.md) | Node.js migration contracts, kernel modules and tests |
 
 Root-owned files: `a0lite/__main__.py`, `a0lite/config.json`, `install.sh`, `release.json`, `.github/workflows/release.yml`, `.github/FUNDING.yml`, `pyproject.toml`, `uv.lock`, `README.md`, `LICENSE`, `CONTRIBUTING.md`, `.github/assets/`, `.gitignore`.

@@ -1,0 +1,10 @@
+{
+  "name": "a0lite-node",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:pty": ".\\build-pty-host.cmd",
+    "package:portable": "npm run build:pty && node .\\package-portable.js",
+    "test": "npm run build:pty && node --test"
+  }
+}
